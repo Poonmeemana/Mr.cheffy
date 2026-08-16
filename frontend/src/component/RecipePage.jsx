@@ -1,7 +1,6 @@
-import recipes from "../data/recipes";
-import { useParams } from "react-router-dom";
-import { matchRecipe } from "../utils/matching";
-import { useNavigate } from "react-router-dom";
+import React from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { getRecipeById, matchRecipe } from "../../api/recipes";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faLeaf,
@@ -12,12 +11,42 @@ import {
 
 export default function RecipePage() {
   const { id } = useParams();
-
-  const currentRecipe = recipes.find(
-    (recipe) => recipe.id === Number(id)
-  );
-
   const navigate = useNavigate();
+
+  const [currentRecipe, setCurrentRecipe] = React.useState(null);
+  const [matchInfo, setMatchInfo] = React.useState({ score: 0, missing: [] });
+  const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+      const ingredients = JSON.parse(localStorage.getItem("ingredient")) || [];
+
+      const found = await getRecipeById(id);
+      if (cancelled) return;
+      setCurrentRecipe(found);
+
+      if (found) {
+        const match = await matchRecipe(id, ingredients);
+        if (!cancelled) setMatchInfo(match);
+      }
+
+      setLoading(false);
+    }
+
+    load();
+    return () => { cancelled = true; };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <h1 className="text-2xl font-semibold text-gray-500">Loading...</h1>
+      </div>
+    );
+  }
 
   if (!currentRecipe) {
     return (
@@ -29,13 +58,7 @@ export default function RecipePage() {
     );
   }
 
-  const ingredients =
-    JSON.parse(localStorage.getItem("ingredient")) || [];
-
-  const { score, missing } = matchRecipe(
-    ingredients,
-    currentRecipe.ingredients
-  );
+  const { score, missing } = matchInfo;
 
   return (
     <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50 py-10">

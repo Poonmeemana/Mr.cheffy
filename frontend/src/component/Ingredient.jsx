@@ -5,7 +5,7 @@ import {
     faBasketShopping
 } from "@fortawesome/free-solid-svg-icons";
 
-export default function IngredientList({ingredient,setIngredient}) {
+export default function Ingredient({ingredient,setIngredient}) {
 
     function onRemove(name) {
         const newIngredient = ingredient.filter(item => item !== name)
@@ -15,9 +15,10 @@ export default function IngredientList({ingredient,setIngredient}) {
     const [input,setInput] = React.useState("")
     
     function onAdd() {
-        if (input.trim() === "") return;
-        if(ingredient.includes(input)) return;
-        setIngredient([...ingredient, input]);
+        const trimmed = input.trim().toLowerCase();
+        if (trimmed === "") return;
+        if (ingredient.includes(trimmed)) return;
+        setIngredient([...ingredient, trimmed]);
         setInput("");
     }
 

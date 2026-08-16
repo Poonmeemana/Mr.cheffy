@@ -3,7 +3,6 @@ import React  from "react";
 import Header from "./component/Header"
 import Main from "./component/Main"
 import RecipePage from "./component/RecipePage"
-import Recipe from "./component/Recipe";
 
 export default function App() {
 

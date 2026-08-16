@@ -4,9 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faLeaf,
     faClock,
-    faEye,
     faArrowRight,
-    faBookmark,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function Recipe({ recipe }) {
