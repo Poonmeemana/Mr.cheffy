@@ -14,7 +14,7 @@ export default function Recipe({ recipe }) {
   if (!recipe || recipe.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3 my-7">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3 my-7 ">
       {recipe.map((item) => (
         <section
           key={item.id}

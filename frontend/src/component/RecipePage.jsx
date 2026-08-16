@@ -113,7 +113,6 @@ export default function RecipePage() {
                         Missing Ingredients
                     </h2>
                 </div>
-
                 <ul className="space-y-3">
                     {missing.map((ingredient,index)=>(
                         <li
@@ -137,7 +136,6 @@ export default function RecipePage() {
                         Instructions
                     </h2>
                 </div>
-
                 <ol className="space-y-4">
                     {currentRecipe.instructions.map((instruction,index)=>(
                         <li
@@ -153,6 +151,7 @@ export default function RecipePage() {
                     ))}
                 </ol>
             </div>
+            
         </div>
     </div>
   )

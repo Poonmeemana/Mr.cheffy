@@ -1,7 +1,6 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import IngredientForm from "./IngredientForm";
-import IngredientList from "./IngredientList";
+import Ingredient from "./Ingredient";
 import GetRecipe from "./GetRecipe"
 import recipes from "../data/recipes"
 
@@ -18,14 +17,8 @@ export default function Main({recipe,setRecipe}) {
 
     return (
         <>
-            {/*เพิ่มวัตถุดิบ */}
-            <IngredientForm 
-                ingredient={ingredient}
-                setIngredient={setIngredient}
-            />
-
             {/*แสดงรายการวัตถุดิบ */}
-            <IngredientList 
+            <Ingredient
                 ingredient={ingredient}
                 setIngredient={setIngredient}
             />

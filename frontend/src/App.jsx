@@ -1,5 +1,4 @@
 import { Routes, Route } from "react-router-dom";
-import "./index.css"
 import React  from "react";
 import Header from "./component/Header"
 import Main from "./component/Main"
@@ -17,7 +16,10 @@ export default function App() {
                 <Route
                     path="/"
                     element={
-                        <Main recipe={recipe} setRecipe={setRecipe}/>
+                        <Main
+                            recipe={recipe}
+                            setRecipe={setRecipe}
+                        />
                     }
                 />
                 <Route
