@@ -13,6 +13,7 @@ export default function GetRecipe({ingredient,recipe,setRecipe}) {
     const [loading, setLoading] = React.useState(false)
 
     async function findRecipe() {
+        if(!ingredient) return;
         setLoading(true)
         const result = await findMatchingRecipe(ingredient)
         setRecipe(result)

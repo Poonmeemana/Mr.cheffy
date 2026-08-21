@@ -1,12 +1,9 @@
 import { Routes, Route } from "react-router-dom";
-import React  from "react";
 import Header from "./component/Header"
 import Main from "./component/Main"
 import RecipePage from "./component/RecipePage"
 
 export default function App() {
-
-    const [recipe,setRecipe] = React.useState(null)
 
     return (
         <>
@@ -15,10 +12,7 @@ export default function App() {
                 <Route
                     path="/"
                     element={
-                        <Main
-                            recipe={recipe}
-                            setRecipe={setRecipe}
-                        />
+                        <Main />
                     }
                 />
                 <Route
