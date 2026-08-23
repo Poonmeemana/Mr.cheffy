@@ -22,7 +22,10 @@ const recipeSchema = new mongoose.Schema({
     },
 
     ingredients: {
-        type: [String],
+        type: [{
+            name: { type: String, required: true },
+            weight: { type: Number, required: true }
+        }],
         required: true
     },
 

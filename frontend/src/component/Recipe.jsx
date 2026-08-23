@@ -9,7 +9,26 @@ import {
 
 export default function Recipe({ recipe }) {
 
-  if (!recipe || recipe.length === 0) return null;
+  if (recipe === null) {
+    return null;
+  }
+
+  if (recipe.length === 0) {
+    return (
+      <div className="mx-auto mt-12 flex minh-70 w-full max-w-4xl flex-col items-center justify-center rounded-3xl border border-gray-200 bg-white px-6 py-12 text-center shadow-lg">
+
+        <h1 className="text-2xl font-semibold text-red-500">
+          Cannot find recipe
+        </h1>
+
+        <p className="mt-3 max-w-md text-gray-500">
+          We couldn't find any recipes with the ingredients you have.
+          Try adding different ingredients or check your spelling.
+        </p>
+
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3 my-7 ">
@@ -27,7 +46,7 @@ export default function Recipe({ recipe }) {
 
               <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-500">
                 <FontAwesomeIcon icon={faLeaf} />
-                Match {(item.score * 100).toFixed(1)}%
+                Match {item.score}%
               </span>
             </div>
           </div>

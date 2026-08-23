@@ -85,7 +85,7 @@ export default function RecipePage() {
                     <div className="mt-8 flex gap-4">
                         <span className="flex items-center gap-2 rounded-full bg-green-100 px-5 py-3 font-semibold text-green-700">
                             <FontAwesomeIcon icon={faLeaf}/>
-                            Match {(score * 100).toFixed(1)}%
+                            Match {score}%
                         </span>
 
                         <span className="flex items-center gap-2 rounded-full bg-gray-100 px-5 py-3 text-gray-700">
@@ -119,7 +119,7 @@ export default function RecipePage() {
                             key={index}
                             className="rounded-lg bg-white px-4 py-3 shadow"
                         >
-                            {ingredient}
+                            {ingredient.name}
                         </li>
                     ))}
                 </ul>
@@ -142,7 +142,7 @@ export default function RecipePage() {
                             key={index}
                             className="rounded-lg bg-white px-4 py-3 shadow"
                         >
-                            {ingredient}
+                            {ingredient.name}
                         </li>
                     ))}
                 </ul>

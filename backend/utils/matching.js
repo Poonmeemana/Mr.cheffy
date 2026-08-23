@@ -22,16 +22,21 @@ function findMatchingRecipe(userIngredients, recipes) {
 }
 
 function matchRecipe(userIngredients, recipeIngredients) {
-    const matched = recipeIngredients.filter(item =>
-        userIngredients.includes(item)
-    )
+
+    let score=0;
+
+    recipeIngredients.forEach(item => {
+        if(userIngredients.includes(item.name)) {
+            score += item.weight
+        }
+    });
 
     const missing = recipeIngredients.filter(item =>
-        !userIngredients.includes(item)
+        !userIngredients.includes(item.name)
     )
 
     return {
-        score: matched.length / recipeIngredients.length,
+        score,
         missing
     }
 }
