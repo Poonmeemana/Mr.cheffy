@@ -2,9 +2,7 @@ import React from "react";
 import Ingredient from "./Ingredient";
 import GetRecipe from "./GetRecipe"
 
-export default function Main() {
-
-    const [recipe,setRecipe] = React.useState(null)
+export default function Main({recipe, setRecipe}) {
 
     const [ingredient, setIngredient] = React.useState(() => {
         return JSON.parse(localStorage.getItem("ingredient")) || []
