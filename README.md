@@ -58,6 +58,48 @@
 
 ---
 
+## 📁 Project Structure
+
+```text
+mr.cheffy/
+├── backend/                  # Express.js REST API (MVC Architecture)
+│   ├── controllers/          # Business logic & request handling
+│   │   └── recipeController.js
+│   ├── models/               # Mongoose schemas & data models
+│   │   └── Recipe.js
+│   ├── routes/               # API endpoint route definitions
+│   │   └── recipeRoutes.js
+│   ├── utils/                # Helper functions & algorithm
+│   │   └── matching.js       # Weighted matching logic
+│   ├── data/                 # Seed data
+│   │   └── recipes.js
+│   ├── seed.js               # Database seeder script
+│   ├── server.js             # Express app entry & DB connection
+│   └── package.json
+│
+├── frontend/                 # React 19 Client (Vite SPA)
+│   ├── api/                  # API client service (Fetch requests)
+│   │   └── recipes.js
+│   └── src/
+│       ├── assets/           # Static images & branding assets
+│       ├── component/        # React UI components
+│       │   ├── Header.jsx    # Navbar & branding
+│       │   ├── Main.jsx      # Main layout & state container
+│       │   ├── Ingredient.jsx# Ingredient tag input & manager
+│       │   ├── GetRecipe.jsx # Recipe generation trigger button
+│       │   ├── Recipe.jsx    # Matched recipes card grid
+│       │   └── RecipePage.jsx# Recipe details, cooking guide & missing items
+│       ├── App.jsx           # React Router route definitions
+│       ├── index.css         # Tailwind CSS styling
+│       └── index.jsx         # Application entry point
+│
+├── vercel.json               # Vercel SPA routing rewrite rules
+├── vite.config.js            # Vite bundler configuration
+└── package.json              # Root project dependencies & scripts
+```
+
+---
+
 ## 🧠 Behind the Scenes: The Matching Algorithm
 
 Instead of boolean matching ($A \cap B$), recipes in Mr. Cheffy assign a **weight percentage** ($\sum w_i = 100$) to each ingredient based on its culinary importance:
