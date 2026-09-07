@@ -19,7 +19,9 @@
 
 ## 📸 Preview
 
-> *Add a screenshot or animated GIF of Mr. Cheffy in action here!*
+<p align="center">
+  <img src="./docs/demo.gif" alt="Mr. Cheffy Demo Preview" width="850" />
+</p>
 
 ---
 
