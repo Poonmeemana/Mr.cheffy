@@ -1,4 +1,5 @@
-const API_BASE = "http://localhost:3000/recipes";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_BASE = `${BASE_URL.replace(/\/$/, "")}/recipes`;
 
 // ดึงสูตรอาหารทีเดียวด้วย id (ใช้ตอนเปิดหน้า RecipePage)
 export async function getRecipeById(id) {
