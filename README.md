@@ -1,16 +1,144 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🍳 Mr. Cheffy
+**A Smart Pantry-to-Recipe Matcher Web Application**
 
-Currently, two official plugins are available:
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://mr-cheffy.vercel.app)
+[![API Status](https://img.shields.io/badge/Backend_API-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://mr-cheffy.onrender.com/recipes)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<p align="center">
+  Turn ingredients sitting in your fridge into delicious meals with an intelligent weighted matching algorithm.
+</p>
 
-## React Compiler
+[View Live Demo 🚀](https://mr-cheffy.vercel.app) · [Report Bug](https://github.com/Poonmeemana/Mr.cheffy/issues) · [Request Feature](https://github.com/Poonmeemana/Mr.cheffy/issues)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+</div>
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📸 Preview
+
+> *Add a screenshot or animated GIF of Mr. Cheffy in action here!*
+
+---
+
+## 💡 The Problem & Solution
+
+**The Problem:** Many people have random ingredients in their fridge but don't know what to cook, leading to food waste and repetitive meal choices.
+
+**The Solution:** **Mr. Cheffy** allows users to input the ingredients they currently have. Instead of doing a simple naive search, our backend calculates a **Weighted Match Score** and identifies **Missing Ingredients** to give practical, realistic cooking suggestions.
+
+---
+
+## ✨ Key Features
+
+- 🧠 **Weighted Recipe Matching Algorithm:** Prioritizes recipes where key ingredients (e.g., proteins, carbs) carry higher significance over common seasonings.
+- 🛒 **Missing Ingredient Detection:** Clearly highlights which ingredients you still need to buy for a specific recipe.
+- ⏱️ **Cooking Guide & Instructions:** Step-by-step preparation guides with estimated cooking times and high-resolution images.
+- 💾 **Local State Persistence:** Uses `localStorage` to save your fridge ingredients even after refreshing the page.
+- 📱 **Fully Responsive UI:** Built with Tailwind CSS for seamless experience across mobile, tablet, and desktop screens.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **Framework:** [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Routing:** [React Router v7](https://reactrouter.com/)
+- **Icons:** [FontAwesome](https://fontawesome.com/)
+- **Hosting:** [Vercel](https://vercel.com/) (Single Page Application configuration)
+
+### Backend & Database
+- **Runtime:** [Node.js](https://nodejs.org/)
+- **Framework:** [Express.js](https://expressjs.com/)
+- **ODM:** [Mongoose](https://mongoosejs.com/)
+- **Database:** [MongoDB Atlas](https://www.mongodb.com/atlas) (Cloud Hosted)
+- **Hosting:** [Render](https://render.com/) (Web Service)
+
+---
+
+## 🧠 Behind the Scenes: The Matching Algorithm
+
+Instead of boolean matching ($A \cap B$), recipes in Mr. Cheffy assign a **weight percentage** ($\sum w_i = 100$) to each ingredient based on its culinary importance:
+
+```javascript
+// Example: Omelet Rice
+ingredients: [
+  { name: "egg", weight: 35 },
+  { name: "rice", weight: 35 },
+  { name: "green onion", weight: 15 },
+  { name: "fish sauce", weight: 10 },
+  { name: "oil", weight: 5 }
+]
+```
+
+- If you have only `egg` and `rice`, the score is **$35 + 35 = 70\%$ Match**.
+- The algorithm filters recipes with `score > 0`, sorts them descending by score, and compiles a `missing` list for items you lack.
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+Follow these steps to run the project locally:
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/Poonmeemana/Mr.cheffy.git
+cd Mr.cheffy
+```
+
+### 2. Backend Setup
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside `/backend`:
+```env
+PORT=3000
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Start the backend server:
+```bash
+npm run dev
+# Server will run on http://localhost:3000
+```
+
+### 3. Frontend Setup
+In a new terminal window at the project root:
+```bash
+npm install
+npm run dev
+# Frontend will run on http://localhost:5173
+```
+
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/recipes` | Retrieve all recipes from database |
+| `GET` | `/recipes/:id` | Retrieve a single recipe by its ID |
+| `POST` | `/recipes/match` | Send array of ingredients, returns matched recipes sorted by score |
+| `POST` | `/recipes/match/:id` | Calculate match score and missing items for a specific recipe |
+
+---
+
+## 🔮 Future Roadmap
+
+- [ ] **Fuzzy Search & Autocomplete:** Suggest ingredient names as user types to prevent typos.
+- [ ] **Dietary Filters:** Vegetarian, Halal, Keto, and Allergy filtering.
+- [ ] **MongoDB Aggregation:** Optimize query performance with database-level aggregation for large-scale datasets.
+- [ ] **User Accounts:** Allow users to save their favorite recipes and custom ingredient inventories.
+
+---
+
+## 👨‍💻 Author
+
+**Poonmeemana**
+- GitHub: [@Poonmeemana](https://github.com/Poonmeemana)
+- Email: poonmeemana@gmail.com
