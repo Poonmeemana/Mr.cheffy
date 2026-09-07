@@ -36,8 +36,7 @@
 - 🧠 **Weighted Recipe Matching Algorithm:** Prioritizes recipes where key ingredients (e.g., proteins, carbs) carry higher significance over common seasonings.
 - 🛒 **Missing Ingredient Detection:** Clearly highlights which ingredients you still need to buy for a specific recipe.
 - ⏱️ **Cooking Guide & Instructions:** Step-by-step preparation guides with estimated cooking times and high-resolution images.
-- 💾 **Local State Persistence:** Uses `localStorage` to save your fridge ingredients even after refreshing the page.
-- 📱 **Fully Responsive UI:** Built with Tailwind CSS for seamless experience across mobile, tablet, and desktop screens.
+
 
 ---
 
@@ -119,11 +118,19 @@ npm run dev
 
 ## 📡 API Endpoints
 
+### 📖 Recipe Management (CRUD)
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/recipes` | Retrieve all recipes from database |
 | `GET` | `/recipes/:id` | Retrieve a single recipe by its ID |
-| `POST` | `/recipes/match` | Send array of ingredients, returns matched recipes sorted by score |
+| `POST` | `/recipes` | Create a new recipe |
+| `PATCH` | `/recipes/:id` | Update an existing recipe by its ID |
+| `DELETE` | `/recipes/:id` | Delete a recipe from database by its ID |
+
+### 🔍 Smart Matching Engine
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/recipes/match` | Send user's ingredients, returns matched recipes sorted by score |
 | `POST` | `/recipes/match/:id` | Calculate match score and missing items for a specific recipe |
 
 ---
