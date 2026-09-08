@@ -86,11 +86,12 @@ mr.cheffy/
 │       ├── assets/           # Static images & branding assets
 │       ├── component/        # React UI components
 │       │   ├── Header.jsx    # Navbar & branding
-│       │   ├── Main.jsx      # Main layout & state container
-│       │   ├── Ingredient.jsx# Ingredient tag input & manager
-│       │   ├── GetRecipe.jsx # Recipe generation trigger button
+│       │   ├── Main.jsx      # Main layout & recipe search container
+│       │   ├── Ingredient.jsx# Ingredient input, validation & autocomplete
 │       │   ├── Recipe.jsx    # Matched recipes card grid
 │       │   └── RecipePage.jsx# Recipe details, cooking guide & missing items
+│       ├── data/             # Master ingredients list for autocomplete
+│       │   └── ingredients.js
 │       ├── App.jsx           # React Router route definitions
 │       ├── index.css         # Tailwind CSS styling
 │       └── index.jsx         # Application entry point
