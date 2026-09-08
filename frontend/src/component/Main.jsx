@@ -16,7 +16,7 @@ export default function Main({ recipe, setRecipe }) {
   }, [ingredient]);
 
   async function findRecipe() {
-    if (!ingredient || ingredient.length === 0) return;
+    if (!ingredient) return;
     setLoading(true);
     try {
       const result = await findMatchingRecipe(ingredient);
@@ -40,7 +40,7 @@ export default function Main({ recipe, setRecipe }) {
       <div className="flex justify-center px-4">
         <button
           onClick={findRecipe}
-          disabled={loading || ingredient.length === 0}
+          disabled={loading}
           className="mt-6 flex w-full max-w-md items-center justify-center gap-3 rounded-2xl bg-green-600 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-green-700 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer md:max-w-xl lg:max-w-2xl"
         >
           <FontAwesomeIcon icon={faWandMagicSparkles} />

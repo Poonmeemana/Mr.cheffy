@@ -174,8 +174,7 @@ export default function Ingredient({ ingredient, setIngredient }) {
           <button
             type="button"
             onClick={() => addIngredient()}
-            disabled={!input.trim()}
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-800 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition shadow-md cursor-pointer"
+            className="flex items-center justify-center gap-2 px-6 py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-800 active:scale-95 transition shadow-md cursor-pointer"
           >
             <FontAwesomeIcon icon={faPlus} />
             <span>Add</span>
@@ -199,7 +198,10 @@ export default function Ingredient({ ingredient, setIngredient }) {
             {suggestions.map((item, index) => (
               <li
                 key={item}
-                onClick={() => addIngredient(item)}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  addIngredient(item);
+                }}
                 className={`flex items-center justify-between px-4 py-3 text-gray-800 cursor-pointer transition ${
                   index === activeIndex
                     ? "bg-green-100 text-green-900 font-semibold"
