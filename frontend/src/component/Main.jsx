@@ -1,22 +1,49 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Ingredient from "./Ingredient";
 import Recipe from "./Recipe.jsx";
-import { findMatchingRecipe } from "../../api/recipes.js";
+import { findMatchingRecipe, getAllRecipes } from "../../api/recipes.js";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWandMagicSparkles } from "@fortawesome/free-solid-svg-icons";
 
 export default function Main({ recipe, setRecipe }) {
-  const [ingredient, setIngredient] = React.useState(() => {
+  const [ingredient, setIngredient] = useState(() => {
     return JSON.parse(localStorage.getItem("ingredient")) || [];
   });
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = useState(false);
+  const [allRecipes, setAllRecipes] = useState([]);
+  const [loadingAll, setLoadingAll] = useState(true);
 
-  React.useEffect(() => {
+  // บันทึกวัตถุดิบลง localStorage
+  useEffect(() => {
     localStorage.setItem("ingredient", JSON.stringify(ingredient));
   }, [ingredient]);
 
+  // ดึงสูตรอาหารทั้งหมดเมื่อเปิดหน้าเว็บครั้งแรก
+  useEffect(() => {
+    let cancelled = false;
+    async function fetchAll() {
+      setLoadingAll(true);
+      try {
+        const data = await getAllRecipes();
+        if (!cancelled) {
+          setAllRecipes(data);
+        }
+      } catch (err) {
+        console.error("Failed to load all recipes:", err);
+      } finally {
+        if (!cancelled) {
+          setLoadingAll(false);
+        }
+      }
+    }
+    fetchAll();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // ฟังก์ชันค้นหาสูตรอาหารที่ตรงกับวัตถุดิบ
   async function findRecipe() {
-    if (!ingredient) return;
     setLoading(true);
     try {
       const result = await findMatchingRecipe(ingredient);
@@ -27,6 +54,9 @@ export default function Main({ recipe, setRecipe }) {
       setLoading(false);
     }
   }
+
+  const isSearch = recipe !== null;
+  const displayedRecipes = isSearch ? recipe : allRecipes;
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -48,8 +78,13 @@ export default function Main({ recipe, setRecipe }) {
         </button>
       </div>
 
-      {/* แสดงผลการค้นหาสูตรอาหาร */}
-      <Recipe recipe={recipe} />
+      {/* แสดงผลสูตรอาหาร (สูตรทั้งหมด หรือ ผลลัพธ์การค้นหา) */}
+      <Recipe
+        recipe={displayedRecipes}
+        isSearch={isSearch}
+        onResetSearch={() => setRecipe(null)}
+        loadingAll={loadingAll}
+      />
     </main>
   );
 }

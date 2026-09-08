@@ -1,6 +1,13 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 const API_BASE = `${BASE_URL.replace(/\/$/, "")}/recipes`;
 
+// ดึงสูตรอาหารทั้งหมด
+export async function getAllRecipes() {
+    const res = await fetch(API_BASE);
+    if (!res.ok) return [];
+    return res.json();
+}
+
 // ดึงสูตรอาหารทีเดียวด้วย id (ใช้ตอนเปิดหน้า RecipePage)
 export async function getRecipeById(id) {
     const res = await fetch(`${API_BASE}/${id}`);
