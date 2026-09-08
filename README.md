@@ -40,10 +40,6 @@
 - 📖 **Full Recipe Catalog & Instant Search:** Browse all available recipes by default or match your pantry items with a single click.
 - 🛒 **Missing Ingredient Detection:** Clearly highlights which ingredients you still need to buy for a specific recipe.
 - ⏱️ **Cooking Guide & Instructions:** Step-by-step preparation guides with estimated cooking times and ingredient weight proportions.
-- 💾 **Local State Persistence:** Uses `localStorage` to save your fridge ingredients even after refreshing the page.
-- 🖼️ **Graceful Image Fallbacks:** Built-in fallback image handling ensuring seamless UI even if external recipe image hosts go down.
-- 📱 **Fully Responsive UI:** Built with Tailwind CSS for seamless experience across mobile, tablet, and desktop screens.
-
 
 ---
 
