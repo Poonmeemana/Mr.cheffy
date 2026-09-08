@@ -36,8 +36,13 @@
 ## ✨ Key Features
 
 - 🧠 **Weighted Recipe Matching Algorithm:** Prioritizes recipes where key ingredients (e.g., proteins, carbs) carry higher significance over common seasonings.
+- 💡 **Autocomplete & Input Validation:** Interactive dropdown suggesting 80+ ingredients directly from the database with duplicate detection and full keyboard navigation.
+- 📖 **Full Recipe Catalog & Instant Search:** Browse all available recipes by default or match your pantry items with a single click.
 - 🛒 **Missing Ingredient Detection:** Clearly highlights which ingredients you still need to buy for a specific recipe.
-- ⏱️ **Cooking Guide & Instructions:** Step-by-step preparation guides with estimated cooking times and high-resolution images.
+- ⏱️ **Cooking Guide & Instructions:** Step-by-step preparation guides with estimated cooking times and ingredient weight proportions.
+- 💾 **Local State Persistence:** Uses `localStorage` to save your fridge ingredients even after refreshing the page.
+- 🖼️ **Graceful Image Fallbacks:** Built-in fallback image handling ensuring seamless UI even if external recipe image hosts go down.
+- 📱 **Fully Responsive UI:** Built with Tailwind CSS for seamless experience across mobile, tablet, and desktop screens.
 
 
 ---
@@ -182,10 +187,12 @@ npm run dev
 
 ## 🔮 Future Roadmap
 
-- [ ] **Fuzzy Search & Autocomplete:** Suggest ingredient names as user types to prevent typos.
-- [ ] **Dietary Filters:** Vegetarian, Halal, Keto, and Allergy filtering.
+- [x] **Smart Autocomplete & Input Validation:** Interactive dropdown suggesting database ingredients and preventing duplicates.
+- [x] **Default Recipe Catalog:** Instant browsing of all recipes with a one-click reset button.
+- [x] **MVC Architecture Refactor:** Decoupled routes, controllers, and models on backend.
+- [ ] **Dietary & Nutrition Filters:** Vegetarian, Halal, Keto, and Allergy filtering.
 - [ ] **MongoDB Aggregation:** Optimize query performance with database-level aggregation for large-scale datasets.
-- [ ] **User Accounts:** Allow users to save their favorite recipes and custom ingredient inventories.
+- [ ] **User Accounts & Favorites:** Allow users to save their favorite recipes and custom ingredient inventories.
 
 ---
 
