@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mr-cheffy
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGODB_URI
+        sync: false

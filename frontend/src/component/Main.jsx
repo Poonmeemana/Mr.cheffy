@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Ingredient from "./Ingredient";
 import Recipe from "./Recipe.jsx";
 import { findMatchingRecipe, getAllRecipes } from "../../api/recipes.js";
@@ -61,10 +61,7 @@ export default function Main({ recipe, setRecipe }) {
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6">
       {/* จัดการรายการวัตถุดิบ */}
-      <Ingredient
-        ingredient={ingredient}
-        setIngredient={setIngredient}
-      />
+      <Ingredient ingredient={ingredient} setIngredient={setIngredient} />
 
       {/* ปุ่มค้นหาสูตรอาหาร */}
       <div className="flex justify-center px-4">

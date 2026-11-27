@@ -1,10 +1,10 @@
 /* แสดงรายการวัตถุดิบ พร้อมระบบ Dropdown Autocomplete และ Input Validation */
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBasketShopping,
   faPlus,
-  faCircleExclamation
+  faCircleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
 import { AVAILABLE_INGREDIENTS } from "../data/ingredients";
 
@@ -21,14 +21,17 @@ export default function Ingredient({ ingredient, setIngredient }) {
   const suggestions = trimmed
     ? AVAILABLE_INGREDIENTS.filter(
         (item) =>
-          item.toLowerCase().includes(trimmed) && !ingredient.includes(item)
+          item.toLowerCase().includes(trimmed) && !ingredient.includes(item),
       ).slice(0, 6)
     : [];
 
   // ตรวจจับการคลิกภายนอก Dropdown เพื่อปิด
   useEffect(() => {
     function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     }
@@ -91,7 +94,7 @@ export default function Ingredient({ ingredient, setIngredient }) {
       e.preventDefault();
       if (!isOpen) setIsOpen(true);
       setActiveIndex((prev) =>
-        prev < suggestions.length - 1 ? prev + 1 : prev
+        prev < suggestions.length - 1 ? prev + 1 : prev,
       );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
@@ -219,7 +222,6 @@ export default function Ingredient({ ingredient, setIngredient }) {
           </ul>
         )}
       </div>
-
 
       {/* User's Selected Ingredients Chips */}
       {ingredient.length > 0 && (

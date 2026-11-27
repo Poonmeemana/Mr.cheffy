@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -6,14 +5,14 @@ import {
   faClock,
   faArrowRight,
   faUtensils,
-  faRotateLeft
+  faRotateLeft,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function Recipe({
   recipe,
   isSearch = false,
   onResetSearch,
-  loadingAll = false
+  loadingAll = false,
 }) {
   if (loadingAll && !isSearch) {
     return (
@@ -36,8 +35,8 @@ export default function Recipe({
         </h1>
 
         <p className="mt-3 max-w-md text-gray-500">
-          We couldn't find any recipes with the ingredients you have.
-          Try adding different ingredients or check your spelling.
+          We couldn't find any recipes with the ingredients you have. Try adding
+          different ingredients or check your spelling.
         </p>
 
         {onResetSearch && (
@@ -59,7 +58,9 @@ export default function Recipe({
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-4">
         <div>
           <h2 className="text-2xl font-bold text-gray-800">
-            {isSearch ? `Search Results (${recipe.length})` : `All Recipes (${recipe.length})`}
+            {isSearch
+              ? `Search Results (${recipe.length})`
+              : `All Recipes (${recipe.length})`}
           </h2>
           <p className="text-sm text-gray-500">
             {isSearch
@@ -117,7 +118,8 @@ export default function Recipe({
                     alt={item.title}
                     className="h-56 w-full object-cover transition duration-500 group-hover:scale-110"
                     onError={(e) => {
-                      e.target.src = "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500&q=80";
+                      e.target.src =
+                        "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500&q=80";
                     }}
                   />
                 </div>
