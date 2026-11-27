@@ -1,6 +1,10 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 
+// Must match the cookie settings in server.js, otherwise logout
+// cannot clear the cookie in production.
+const isProd = process.env.NODE_ENV === "production";
+
 /* auth/login */
 exports.login = async (req, res) => {
   res.set("Cache-Control", "no-store");
@@ -124,12 +128,12 @@ exports.logout = (req, res) => {
       });
     }
 
-    // Clear the cookie using the same name and local settings.
+    // Clear the cookie using the same name and settings as server.js.
     res.clearCookie("mrcheffy.sid", {
       path: "/",
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
     });
 
     return res.json({

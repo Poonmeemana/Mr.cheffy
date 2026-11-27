@@ -29,6 +29,17 @@ if (!process.env.SESSION_SECRET?.trim()) {
   process.exit(1);
 }
 
+const isProd = process.env.NODE_ENV === "production";
+
+// In production the frontend (Vercel) is on a different domain,
+// so CORS needs its exact URL.
+if (isProd && !process.env.FRONTEND_URL?.trim()) {
+  console.error(
+    "Startup failed: set FRONTEND_URL to your frontend's exact URL (no trailing slash).",
+  );
+  process.exit(1);
+}
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -40,10 +51,15 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Render (and most hosts) put a proxy in front of the app.
+// Without this, Express thinks requests are HTTP and never sends
+// a "secure" session cookie.
+app.set("trust proxy", 1);
+
 // Middlewares
 app.use(express.json());
 
-// Allow the local frontend to send session cookies.
+// Allow the frontend to send session cookies.
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
@@ -71,8 +87,8 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: false, // Local development uses HTTP.
-      sameSite: "lax",
+      secure: isProd, // HTTPS in production, HTTP on localhost.
+      sameSite: isProd ? "none" : "lax", // "none" lets Vercel -> Render send the cookie.
       maxAge: 1000 * 60 * 60 * 8, // 8 hours.
     },
   }),
