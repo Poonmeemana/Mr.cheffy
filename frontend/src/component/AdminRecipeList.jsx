@@ -118,16 +118,16 @@ export default function AdminRecipeList() {
   }
 
   // Show the editing form instead of the table.
-  if (editingRecipe) {
-    return (
-      <RecipeForm
-        key={editingRecipe._id}
-        initialRecipe={editingRecipe}
-        onCancel={() => setEditingRecipe(null)}
-        onSaved={handleUpdated}
-      />
-    );
-  }
+ if (editingRecipe) {
+   return (
+     <RecipeForm
+       key={editingRecipe._id}
+       initialRecipe={editingRecipe}
+       onCancel={() => setEditingRecipe(null)}
+       onSaved={handleUpdated}
+     />
+   );
+ }
 
   return (
     <div className="space-y-3">
