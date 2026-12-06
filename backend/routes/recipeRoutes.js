@@ -13,14 +13,17 @@ router.get("/:id", recipeController.getRecipeById);
 router.post("/match", recipeController.matchRecipes);
 router.post("/match/:id", recipeController.matchRecipeById);
 
-// Public but limited: each AI call costs money, so cap it per IP.
+// Public but limited: protects the AI plan from abuse.
+// AI_RATE_LIMIT recipes per AI_RATE_WINDOW_MINUTES for each IP (default 5 per 1 minute).
+const aiRateWindowMinutes = Number(process.env.AI_RATE_WINDOW_MINUTES) || 1;
+
 const generateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
+  windowMs: aiRateWindowMinutes * 60 * 1000,
   limit: Number(process.env.AI_RATE_LIMIT) || 5,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
-    message: "You've made a lot of AI recipes. Please try again in 15 minutes.",
+    message: `You've made a lot of AI recipes. Please wait ${aiRateWindowMinutes} minute${aiRateWindowMinutes === 1 ? "" : "s"} and try again.`,
   },
 });
 
