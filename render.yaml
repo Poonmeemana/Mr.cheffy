@@ -9,6 +9,12 @@ services:
     envVars:
       - key: MONGODB_URI
         sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
       - key: AI_PROVIDER
         value: groq
       - key: GROQ_API_KEY

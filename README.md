@@ -76,7 +76,7 @@
 - 🤖 **Create Recipes with AI:** Generates a brand-new recipe from your ingredients (via [Groq](https://groq.com/), with [Hugging Face](https://huggingface.co/) as an alternative), complete with a matching food photo from [Unsplash](https://unsplash.com/), cooking time, match score, and the extra ingredients you'll need.
 - 🧠 **Weighted Recipe Matching Algorithm:** Prioritizes recipes where key ingredients (e.g., proteins, carbs) carry higher significance than common seasonings.
 - 🛒 **Missing Ingredient Detection:** Clearly highlights which ingredients you still need to buy — for database recipes and AI recipes alike.
-- 💡 **Autocomplete & Input Validation:** Interactive dropdown suggesting 80+ ingredients from the database, with duplicate detection and full keyboard navigation.
+- 💡 **Autocomplete & Input Validation:** Interactive dropdown suggesting 100+ ingredients from the database, with duplicate detection and full keyboard navigation.
 - 📖 **Full Recipe Catalog & Instant Search:** Browse all recipes by default or match your pantry with a single click. Your ingredient list is remembered between visits.
 - 🔐 **Admin Dashboard:** Session-based admin login with full recipe CRUD. Admins can also **save an AI-generated recipe** to the database after reviewing and editing it.
 - ⚡ **Smart Data Fetching:** [TanStack Query](https://tanstack.com/query) handles caching, loading and error states, and retries when the free Render server is waking up.
@@ -94,7 +94,7 @@
 - **Hosting:** [Vercel](https://vercel.com/) (Single Page Application configuration)
 
 ### Backend & Database
-- **Runtime:** [Node.js](https://nodejs.org/) (18+)
+- **Runtime:** [Node.js](https://nodejs.org/) (20.19+)
 - **Framework:** [Express 5](https://expressjs.com/)
 - **ODM:** [Mongoose](https://mongoosejs.com/)
 - **Database:** [MongoDB Atlas](https://www.mongodb.com/atlas) (Cloud Hosted)
@@ -149,7 +149,7 @@ flowchart LR
 | :--- | :--- |
 | **Frontend** (`frontend/`) | UI and routing. `api/` holds the fetch helpers; `hooks/` wraps them in TanStack Query for caching, loading/error states and retries. The ingredient list is kept in `localStorage`. |
 | **Routes** (`backend/routes/`) | Map URLs to controllers and attach the right middleware to each endpoint. |
-| **Middleware** (`backend/middleware/`) | Security gates: CORS, trusted-origin check, per-IP rate limits (login & AI), session login and admin role checks. |
+| **Middleware** (`server.js`, `backend/middleware/`, `backend/routes/`) | Security gates: CORS and sessions (set up in `server.js`), trusted-origin check, login and admin role checks, and per-IP rate limits for login and AI (defined in the routes). |
 | **Controllers** (`backend/controllers/`) | Validate input, run the business logic, and shape the JSON response. |
 | **Services & Utils** (`backend/services/`, `backend/utils/`) | External API calls (AI, Unsplash) and the weighted matching algorithm, kept separate so controllers stay small and providers are easy to swap. |
 | **Database** (MongoDB Atlas) | `recipes` and `users` via Mongoose models, plus `sessions` for login state (connect-mongo). |
@@ -189,6 +189,7 @@ mr.cheffy/
 │   ├── api/                      # Fetch helpers (recipes.js, auth.js)
 │   └── src/
 │       ├── component/
+│       │   ├── Header.jsx        # Logo & branding
 │       │   ├── Main.jsx          # Home: ingredients, search & AI
 │       │   ├── Ingredient.jsx    # Ingredient input & autocomplete
 │       │   ├── Recipe.jsx        # Recipe card grid
@@ -196,7 +197,7 @@ mr.cheffy/
 │       │   ├── RecipePage.jsx    # Recipe details & missing items
 │       │   ├── LoginPage.jsx     # Admin login
 │       │   ├── AdminPage.jsx     # Admin dashboard
-│       │   ├── AdminRecipeList.jsx
+│       │   ├── AdminRecipeList.jsx # Admin recipe table (edit / delete)
 │       │   └── RecipeForm.jsx    # Create / edit recipe form
 │       ├── hooks/                # TanStack Query hooks (useRecipes, useAuth)
 │       ├── data/ingredients.js   # Master ingredient list for autocomplete
@@ -253,6 +254,8 @@ The endpoint is public but **rate-limited per IP** (5 requests per minute by def
 
 ## 🚀 Getting Started (Local Development)
 
+**Requirements:** Node.js **20.19+** (or 22.12+), a [MongoDB Atlas](https://www.mongodb.com/atlas) database, and a free [Groq API key](https://console.groq.com/keys) for AI recipes.
+
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/Poonmeemana/Mr.cheffy.git
@@ -286,6 +289,9 @@ UNSPLASH_ACCESS_KEY=your_unsplash_access_key
 # AI rate limit (optional): requests per window, per IP
 # AI_RATE_LIMIT=5
 # AI_RATE_WINDOW_MINUTES=1
+
+# Optional: custom DNS servers if MongoDB Atlas hostnames won't resolve
+# DNS_SERVERS=8.8.8.8,1.1.1.1
 
 # Used once by createAdmin.js
 ADMIN_EMAIL=admin@example.com
@@ -349,7 +355,11 @@ The frontend calls `http://localhost:3000` by default. To use another API URL, c
 
 ## ☁️ Deployment
 
-- **Backend (Render):** see [`docs/backend-deployment.md`](./docs/backend-deployment.md). Add every variable from the `.env` above in Render's **Environment** settings (with `NODE_ENV=production` and `FRONTEND_URL` set to your Vercel URL) — the local `.env` is never uploaded.
+- **Backend (Render):** see [`docs/backend-deployment.md`](./docs/backend-deployment.md). The local `.env` is never uploaded, so add these in Render's **Environment** settings:
+  - `MONGODB_URI`, `SESSION_SECRET`, `GROQ_API_KEY`, `UNSPLASH_ACCESS_KEY`
+  - `NODE_ENV=production` (secure cross-site login cookie)
+  - `FRONTEND_URL` = your exact Vercel URL, with no trailing slash (used for CORS and the trusted-origin check)
+  - Leave `PORT` unset — Render provides it.
 - **Frontend (Vercel):** set `VITE_API_URL` to your Render URL.
 
 ---
