@@ -46,6 +46,21 @@
   </tr>
 </table>
 
+### 🔐 Admin Dashboard
+
+<table>
+  <tr>
+    <td width="50%">
+      <b>Admin login</b><br/>
+      <img src="./docs/screenshots/admin-login.png" alt="Admin login page with email and password fields" />
+    </td>
+    <td width="50%">
+      <b>Manage recipes (create, view, edit, delete)</b><br/>
+      <img src="./docs/screenshots/admin-dashboard.png" alt="Admin dashboard listing recipes with View, Edit and Delete actions" />
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 💡 The Problem & Solution
