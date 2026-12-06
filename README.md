@@ -107,6 +107,61 @@
 
 ---
 
+## 🏗️ Architecture
+
+Mr. Cheffy is a classic three-tier app: a **React SPA** on Vercel talks to an **Express REST API** on Render, which stores data in **MongoDB Atlas** and calls external **AI** and **image** services. API keys never reach the browser — every external call goes through the backend.
+
+```mermaid
+flowchart LR
+    User(["👤 User / Admin"])
+
+    subgraph Vercel["☁️ Vercel"]
+        SPA["React 19 SPA<br/>React Router · TanStack Query<br/>Tailwind CSS"]
+    end
+
+    subgraph Render["☁️ Render"]
+        direction TB
+        Routes["Routes<br/>/recipes · /auth"]
+        MW["Middleware<br/>CORS · trusted origin<br/>rate limit · session · admin check"]
+        Ctrl["Controllers<br/>recipe · ai · auth"]
+        Svc["Services & Utils<br/>aiService · unsplashService<br/>weighted matching"]
+        Routes --> MW --> Ctrl --> Svc
+    end
+
+    subgraph Atlas["🍃 MongoDB Atlas"]
+        DB[("recipes<br/>users<br/>sessions")]
+    end
+
+    Groq["🤖 Groq<br/>(or Hugging Face)"]
+    Unsplash["📷 Unsplash API"]
+
+    User --> SPA
+    SPA -- "fetch JSON<br/>+ session cookie" --> Routes
+    Ctrl -- Mongoose --> DB
+    MW -. "session store" .-> DB
+    Svc -- "recipe prompt" --> Groq
+    Svc -- "photo search" --> Unsplash
+```
+
+### Layers
+
+| Layer | Responsibility |
+| :--- | :--- |
+| **Frontend** (`frontend/`) | UI and routing. `api/` holds the fetch helpers; `hooks/` wraps them in TanStack Query for caching, loading/error states and retries. The ingredient list is kept in `localStorage`. |
+| **Routes** (`backend/routes/`) | Map URLs to controllers and attach the right middleware to each endpoint. |
+| **Middleware** (`backend/middleware/`) | Security gates: CORS, trusted-origin check, per-IP rate limits (login & AI), session login and admin role checks. |
+| **Controllers** (`backend/controllers/`) | Validate input, run the business logic, and shape the JSON response. |
+| **Services & Utils** (`backend/services/`, `backend/utils/`) | External API calls (AI, Unsplash) and the weighted matching algorithm, kept separate so controllers stay small and providers are easy to swap. |
+| **Database** (MongoDB Atlas) | `recipes` and `users` via Mongoose models, plus `sessions` for login state (connect-mongo). |
+
+### Request flows
+
+- **Find Recipe:** `POST /recipes/match` → load recipes from MongoDB → weighted matching → recipes sorted by score with missing ingredients.
+- **Create with AI:** `POST /recipes/generate` → origin check & rate limit → `aiService` asks Groq for a recipe as JSON → clean up & fix weights → `unsplashService` finds a photo → match score → response (nothing is saved).
+- **Admin changes:** `POST / PATCH / DELETE /recipes` → trusted origin → session login → admin role → validate with the Mongoose schema → save → frontend refreshes its cached lists.
+
+---
+
 ## 📁 Project Structure
 
 ```text
