@@ -9,3 +9,11 @@ services:
     envVars:
       - key: MONGODB_URI
         sync: false
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HF_API_KEY
+        sync: false
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false

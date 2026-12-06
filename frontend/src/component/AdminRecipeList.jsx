@@ -1,50 +1,21 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getAllRecipes, deleteRecipe } from "../../api/recipes";
+import { useDeleteRecipe, useRecipes } from "../hooks/useRecipes";
 import RecipeForm from "./RecipeForm";
 
 export default function AdminRecipeList() {
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [attempt, setAttempt] = useState(0);
+  // TanStack Query จัดการ loading / error / retry / cache ให้
+  const recipesQuery = useRecipes();
+  const recipes = recipesQuery.data ?? [];
+
+  const deleteMutation = useDeleteRecipe();
+  // The id being deleted right now (null when nothing is being deleted).
+  const deletingId = deleteMutation.isPending ? deleteMutation.variables : null;
 
   const [editingRecipe, setEditingRecipe] = useState(null);
-  const [deletingId, setDeletingId] = useState(null);
   const [actionError, setActionError] = useState("");
   const [actionErrorStatus, setActionErrorStatus] = useState(null);
   const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadRecipes() {
-      setLoading(true);
-      setError("");
-
-      try {
-        const data = await getAllRecipes();
-
-        if (!cancelled) {
-          setRecipes(data);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err.message || "Unable to load recipes.");
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadRecipes();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [attempt]);
 
   function handleEdit(recipe) {
     setActionError("");
@@ -54,13 +25,7 @@ export default function AdminRecipeList() {
   }
 
   function handleUpdated(updatedRecipe) {
-    // Replace the edited recipe in the displayed list.
-    setRecipes((current) =>
-      current.map((recipe) =>
-        recipe._id === updatedRecipe._id ? updatedRecipe : recipe,
-      ),
-    );
-
+    // RecipeForm's mutation already refreshed the list in the cache.
     setEditingRecipe(null);
     setMessage(`Updated "${updatedRecipe.title}".`);
   }
@@ -74,60 +39,57 @@ export default function AdminRecipeList() {
 
     if (!confirmed) return;
 
-    setDeletingId(recipe._id);
     setActionError("");
     setActionErrorStatus(null);
     setMessage("");
 
     try {
-      await deleteRecipe(recipe._id);
-
-      setRecipes((current) =>
-        current.filter((item) => item._id !== recipe._id),
-      );
+      // On success the mutation refreshes the list automatically.
+      await deleteMutation.mutateAsync(recipe._id);
 
       setMessage(`Deleted "${recipe.title}".`);
     } catch (err) {
       setActionError(err.message || "Unable to delete recipe.");
       setActionErrorStatus(err.status);
-    } finally {
-      setDeletingId(null);
     }
   }
 
-  if (loading) {
+  if (recipesQuery.isPending) {
     return <p role="status">Loading recipes...</p>;
   }
 
-  if (error) {
+  // Only block the screen when there is no data at all. If a background
+  // refresh fails while we already have recipes, keep showing them.
+  if (recipesQuery.isError && !recipesQuery.data) {
     return (
       <div className="space-y-3">
         <p role="alert" className="text-red-700">
-          {error}
+          {recipesQuery.error.message}
         </p>
 
         <button
           type="button"
-          onClick={() => setAttempt((value) => value + 1)}
-          className="rounded-lg border border-green-700 px-4 py-2 text-green-800"
+          onClick={() => recipesQuery.refetch()}
+          disabled={recipesQuery.isFetching}
+          className="rounded-lg border border-green-700 px-4 py-2 text-green-800 disabled:opacity-60"
         >
-          Try again
+          {recipesQuery.isFetching ? "Trying..." : "Try again"}
         </button>
       </div>
     );
   }
 
   // Show the editing form instead of the table.
- if (editingRecipe) {
-   return (
-     <RecipeForm
-       key={editingRecipe._id}
-       initialRecipe={editingRecipe}
-       onCancel={() => setEditingRecipe(null)}
-       onSaved={handleUpdated}
-     />
-   );
- }
+  if (editingRecipe) {
+    return (
+      <RecipeForm
+        key={editingRecipe._id}
+        initialRecipe={editingRecipe}
+        onCancel={() => setEditingRecipe(null)}
+        onSaved={handleUpdated}
+      />
+    );
+  }
 
   return (
     <div className="space-y-3">

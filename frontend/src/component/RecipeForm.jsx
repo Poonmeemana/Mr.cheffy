@@ -1,19 +1,28 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { createRecipe, updateRecipe } from "../../api/recipes";
+import { useCreateRecipe, useUpdateRecipe } from "../hooks/useRecipes";
 
 const inputClass = "mt-1 w-full rounded-lg border border-gray-400 px-3 py-2";
 
 export default function RecipeForm({
   initialRecipe = null,
+  draftRecipe = null,
   onSaved,
   onCancel,
 }) {
   const isEditing = initialRecipe !== null;
 
+  // Values to pre-fill: the recipe being edited, or a draft (e.g. from AI)
+  // that will be created as a new recipe.
+  const source = initialRecipe ?? draftRecipe;
+
+  // After a successful save these refresh the recipe lists in the cache.
+  const createMutation = useCreateRecipe();
+  const updateMutation = useUpdateRecipe();
+
   const [ingredients, setIngredients] = useState(() =>
-    initialRecipe
-      ? initialRecipe.ingredients.map((item) => ({
+    source
+      ? source.ingredients.map((item) => ({
           name: item.name,
           weight: String(item.weight),
         }))
@@ -90,8 +99,8 @@ export default function RecipeForm({
     try {
       // Update the existing recipe when initialRecipe is provided.
       savedRecipe = isEditing
-        ? await updateRecipe(initialRecipe._id, recipe)
-        : await createRecipe(recipe);
+        ? await updateMutation.mutateAsync({ id: initialRecipe._id, recipe })
+        : await createMutation.mutateAsync(recipe);
     } catch (err) {
       setError(err.message || "Unable to save recipe.");
       setErrorStatus(err.status);
@@ -126,7 +135,7 @@ export default function RecipeForm({
             <input
               name="title"
               required
-              defaultValue={initialRecipe?.title ?? ""}
+              defaultValue={source?.title ?? ""}
               className={inputClass}
             />
           </label>
@@ -137,7 +146,7 @@ export default function RecipeForm({
               name="description"
               required
               rows={3}
-              defaultValue={initialRecipe?.description ?? ""}
+              defaultValue={source?.description ?? ""}
               className={inputClass}
             />
           </label>
@@ -149,7 +158,7 @@ export default function RecipeForm({
               type="url"
               required
               placeholder="https://..."
-              defaultValue={initialRecipe?.image ?? ""}
+              defaultValue={source?.image ?? ""}
               className={inputClass}
             />
           </label>
@@ -162,7 +171,7 @@ export default function RecipeForm({
               min="1"
               step="1"
               required
-              defaultValue={initialRecipe?.cookTime ?? ""}
+              defaultValue={source?.cookTime ?? ""}
               className={inputClass}
             />
           </label>
@@ -233,7 +242,7 @@ export default function RecipeForm({
               name="instructions"
               required
               rows={5}
-              defaultValue={initialRecipe?.instructions.join("\n") ?? ""}
+              defaultValue={source?.instructions.join("\n") ?? ""}
               className={inputClass}
             />
           </label>
